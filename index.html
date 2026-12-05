@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T.I.P. Quezon City – Interactive Campus Map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cloud"></div><div class="cloud"></div><div class="cloud"></div>
+<header>
+  <h1><b>T.I.P.</b> Quezon City</h1>
+  <p class="sub">Interactive Campus Map · 938 Aurora Blvd, Cubao</p>
+</header>
+
+<div class="bar" id="filters"></div>
+<div class="tools">
+  <input id="search" type="search" placeholder="Search building or department…" aria-label="Search buildings or departments">
+  <select id="jump" aria-label="Jump to a place"><option value="">Jump to a place…</option></select>
+  <label><input type="checkbox" id="night"> Night mode</label>
+</div>
+
+<div class="main">
+  <div class="mapbox">
+    <div id="view"><div id="pan"><svg id="map" viewBox="-560 -60 960 560" role="img" aria-label="Isometric map of the T.I.P. Quezon City campus"></svg></div></div>
+    <div class="zoom">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+      <button id="zreset" aria-label="Reset view">⟲</button>
+    </div>
+    <div class="legend"><span><i class="sw"></i>Pathway</span><span><i class="dot"></i>Main Gate</span><span>Drag to move · click a building</span></div>
+  </div>
+
+  <aside class="panel">
+    <div id="info">
+      <span class="tag" id="pTag">Campus</span>
+      <h2 id="pName"></h2>
+      <p id="pDesc"></p>
+      <ul class="depts" id="pDepts"></ul>
+    </div>
+    <p id="pCount"></p>
+    <hr>
+    <strong>Room finder</strong>
+    <form id="roomForm">
+      <input id="roomIn" placeholder="Room code, e.g. Q-9102" aria-label="Room code" required>
+      <button type="submit">Find room</button>
+    </form>
+    <div id="roomOut"></div>
+    <hr>
+    <strong>Send feedback</strong>
+    <form id="fbForm">
+      <input id="fbName" placeholder="Your name" required>
+      <select id="fbRate" aria-label="Rating"><option value="">Rate this map…</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="msg"></div>
+  </aside>
+</div>
+<div id="tip"></div>
+<p class="foot">Layout based on the T.I.P. QC Supreme Student Council campus map · schematic 3D view, not to scale</p>
+<script src="script.js"></script>
+</body>
+</html>
